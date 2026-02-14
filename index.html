@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Для Арианы 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 40px 20px 40px 20px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+            border: 2px solid white;
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d43f73;
+            font-size: 2.8rem;
+            margin: 0;
+            text-shadow: 2px 2px 0 #ffe6f0;
+        }
+
+        .heart-main {
+            font-size: 2.5rem;
+            margin: 5px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+        }
+
+        .compliment {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .compliment span {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            box-shadow: 0 3px 0 #ffb6c1;
+            font-weight: 600;
+            color: #b34167;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .question {
+            font-size: 2.2rem;
+            color: #922c4e;
+            margin: 20px 0;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            min-height: 120px;
+            margin: 20px 0;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-size: 1.8rem;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 6px 0 #8b3b4b;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+            transition: all 0.1s ease;
+            min-width: 140px;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn-yes {
+            background: #ff6b8b;
+            color: white;
+            position: relative;
+            z-index: 20;
+        }
+
+        .btn-yes:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #8b3b4b;
+        }
+
+        #noBtn {
+            background: #4a4a4a;
+            color: white;
+            position: relative;
+            z-index: 10;
+            min-width: 140px;
+            transition: all 3s ease-in-out;
+        }
+
+        #noBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn.move-to-yes {
+            transform: translateX(calc(100% + 30px)) scale(0.8);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        footer {
+            margin-top: 20px;
+            color: #b34167;
+            font-size: 1.1rem;
+        }
+
+        .yes-page {
+            display: none;
+            width: 100%;
+        }
+
+        .yes-page .container {
+            background: rgba(255, 240, 245, 0.95);
+        }
+
+        .yes-page h2 {
+            color: #b34167;
+            font-size: 2.4rem;
+            margin: 10px 0;
+        }
+
+        .yes-page p {
+            font-size: 1.5rem;
+            color: #922c4e;
+            margin: 15px 0;
+        }
+
+        .confetti {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        .btn-reset {
+            font-size: 1.3rem;
+            padding: 12px 30px;
+            margin-top: 15px;
+            background: #ff6b8b;
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #8b3b4b;
+            -webkit-appearance: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-reset:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #8b3b4b;
+        }
+
+        .error-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .error-popup.active {
+            display: flex;
+        }
+
+        .error-box {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            border-radius: 30px;
+            border: 2px solid #ff4d4d;
+            box-shadow: 0 0 30px #ff4d4d;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+        }
+
+        .error-box h1 {
+            color: #ff4d4d;
+            font-size: 2rem;
+            margin: 0 0 10px;
+            text-shadow: none;
+        }
+
+        .error-box p {
+            color: #ffb3b3;
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+
+        .error-code {
+            background: #333;
+            padding: 12px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1rem;
+            color: #ff9999;
+            margin: 15px 0;
+        }
+
+        .error-code small {
+            font-size: 0.9rem;
+            color: #ff6666;
+        }
+
+        .close-error {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.3rem;
+            border-radius: 40px;
+            font-weight: bold;
+            width: 100%;
+            max-width: 180px;
+            margin: 10px auto 0;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .close-error:active {
+            background: #ff6666;
+            transform: scale(0.95);
+        }
+
+        .emojis-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .emoji-particle {
+            position: absolute;
+            font-size: 2rem;
+            animation: float-up 4s ease-out forwards;
+            text-shadow: 0 0 10px currentColor;
+            will-change: transform, opacity;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(80vh) scale(1.3) rotate(20deg);
+            }
+            80% {
+                opacity: 0.9;
+                transform: translateY(20vh) scale(1.1) rotate(360deg);
+            }
+            100% {
+                transform: translateY(-20vh) scale(0.5) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .angry-emoji {
+            filter: drop-shadow(0 0 5px #ff0000);
+        }
+
+        @supports (-webkit-touch-callout: none) {
+            .btn {
+                padding: 16px 25px;
+                font-size: 1.8rem;
+            }
+            
+            #noBtn, .btn-yes {
+                min-width: 140px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .btn {
+                font-size: 1.5rem;
+                padding: 12px 20px;
+                min-width: 120px;
+            }
+            
+            .question {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emojis-container" id="emojisContainer"></div>
+
+    <!-- Основная валентинка -->
+    <div class="container" id="valentineContainer">
+        <h1>Ариана</h1>
+        <div class="heart-main">💖💪✨</div>
+        
+        <div class="compliment">
+            <span>🌸 Самая красивая</span>
+            <span>💪 Самая накаченная</span>
+            <span>😊 Самая милая</span>
+        </div>
+        
+        <div class="question">
+            Кого ты выберешь?
+        </div>
+        
+        <div class="buttons" id="buttonContainer">
+            <button class="btn btn-yes" id="yesBtn">МЕНЯ</button>
+            <button class="btn" id="noBtn">Тоджи</button>
+        </div>
+        
+        <footer>Только для Арианы ❤️</footer>
+    </div>
+
+    <!-- Страница МЕНЯ -->
+    <div class="yes-page" id="yesPage">
+        <div class="container">
+            <h2>ПРАВИЛЬНО! 🎉</h2>
+            <div class="confetti">💝💪💖✨</div>
+            <p>Ариана выбрала меня! ❤️</p>
+            <div style="font-size: 1.4rem; color: #b34167; margin: 15px 0;">
+                Ты сделала правильный выбор!<br>
+                Самая лучшая девушка 💕
+            </div>
+            <button class="btn-reset" onclick="window.location.reload()">Ещё разок</button>
+        </div>
+    </div>
+
+    <!-- Окно ошибки для Тоджи -->
+    <div class="error-popup" id="errorPopup">
+        <div class="error-box">
+            <h1>⚠️ НЕПРАВИЛЬНО ⚠️</h1>
+            <p>Тоджи? Серьёзно? 😱</p>
+            <div class="error-code">
+                ERROR_LOVE_404<br>
+                <small>Ариана слишком прекрасна для Тоджи!</small><br>
+                👿👿👿 ТОДЖИ ОТМЕНЯЕТСЯ 👿👿👿
+            </div>
+            <p>Выбери МЕНЯ! 💖</p>
+            <button class="close-error" id="closeErrorBtn">Исправить</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            document.addEventListener('DOMContentLoaded', function() {
+                
+                const noBtn = document.getElementById('noBtn');
+                const yesBtn = document.getElementById('yesBtn');
+                const errorPopup = document.getElementById('errorPopup');
+                const closeErrorBtn = document.getElementById('closeErrorBtn');
+                const valentineContainer = document.getElementById('valentineContainer');
+                const yesPage = document.getElementById('yesPage');
+                const emojisContainer = document.getElementById('emojisContainer');
+
+                let isMoving = false;
+                let moveTimeout;
+
+                if (!noBtn || !yesBtn) {
+                    console.error('Кнопки не найдены!');
+                    return;
+                }
+
+                // Функция создания сердечек (для МЕНЯ)
+                function createHearts(count = 15) {
+                    const hearts = ['❤️', '🧡', '💛', '💚', '💙', '💜', '💖', '💗', '💓', '💞', '💕', '💘', '💝'];
+                    
+                    for (let i = 0; i < count; i++) {
+                        setTimeout(() => {
+                            const emoji = document.createElement('div');
+                            emoji.className = 'emoji-particle';
+                            emoji.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                            emoji.style.color = '#ff3366';
+                            emoji.style.left = Math.random() * 100 + '%';
+                            emoji.style.animationDelay = Math.random() * 2 + 's';
+                            emoji.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+                            
+                            emojisContainer.appendChild(emoji);
+                            
+                            setTimeout(() => {
+                                if (emoji.parentNode) emoji.remove();
+                            }, 4000);
+                        }, i * 50);
+                    }
+                }
+
+                // Функция создания злых смайликов (для Тоджи)
+                function createAngryEmojis(count = 12) {
+                    const angryEmojis = ['👿', '😠', '💢', '👹', '👺', '🤬', '😤', '😡', '💔', '🗯️', '⚡'];
+                    
+                    for (let i = 0; i < count; i++) {
+                        setTimeout(() => {
+                            const emoji = document.createElement('div');
+                            emoji.className = 'emoji-particle angry-emoji';
+                            emoji.textContent = angryEmojis[Math.floor(Math.random() * angryEmojis.length)];
+                            
+                            const colors = ['#ff0000', '#ff4500', '#8b0000', '#800080'];
+                            emoji.style.color = colors[Math.floor(Math.random() * colors.length)];
+                            
+                            emoji.style.left = Math.random() * 100 + '%';
+                            emoji.style.animationDelay = Math.random() * 2 + 's';
+                            emoji.style.fontSize = (1.8 + Math.random() * 1.8) + 'rem';
+                            
+                            emojisContainer.appendChild(emoji);
+                            
+                            setTimeout(() => {
+                                if (emoji.parentNode) emoji.remove();
+                            }, 4000);
+                        }, i * 60);
+                    }
+                }
+
+                function showError() {
+                    errorPopup.classList.add('active');
+                }
+
+                function hideError() {
+                    errorPopup.classList.remove('active');
+                }
+
+                function moveNoToYes() {
+                    if (isMoving) return;
+                    
+                    isMoving = true;
+                    noBtn.classList.add('move-to-yes');
+                    createAngryEmojis(12);
+                    
+                    moveTimeout = setTimeout(() => {
+                        showError();
+                        createAngryEmojis(8);
+                        noBtn.classList.remove('move-to-yes');
+                        isMoving = false;
+                    }, 3000);
+                }
+
+                function resetNoButton() {
+                    if (moveTimeout) {
+                        clearTimeout(moveTimeout);
+                    }
+                    noBtn.classList.remove('move-to-yes');
+                    isMoving = false;
+                }
+
+                // Обработчики для кнопки Тоджи
+                function handleNoClick(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    if (!isMoving) {
+                        moveNoToYes();
+                    }
+                    return false;
+                }
+
+                noBtn.addEventListener('click', handleNoClick);
+                noBtn.addEventListener('touchstart', handleNoClick, { passive: false });
+                noBtn.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, { passive: false });
+
+                // Обработчики для кнопки МЕНЯ
+                function handleYesClick(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    resetNoButton();
+                    createHearts(20);
+                    
+                    setTimeout(() => {
+                        valentineContainer.style.display = 'none';
+                        yesPage.style.display = 'block';
+                        createHearts(15);
+                    }, 800);
+                    
+                    return false;
+                }
+
+                yesBtn.addEventListener('click', handleYesClick);
+                yesBtn.addEventListener('touchstart', handleYesClick, { passive: false });
+                yesBtn.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, { passive: false });
+
+                // Закрытие ошибки
+                function handleCloseError(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    hideError();
+                    createHearts(10);
+                    return false;
+                }
+
+                closeErrorBtn.addEventListener('click', handleCloseError);
+                closeErrorBtn.addEventListener('touchstart', handleCloseError, { passive: false });
+
+                errorPopup.addEventListener('click', function(e) {
+                    if (e.target === errorPopup) {
+                        hideError();
+                        createHearts(8);
+                    }
+                });
+
+                errorPopup.addEventListener('touchstart', function(e) {
+                    if (e.target === errorPopup) {
+                        hideError();
+                        createHearts(8);
+                    }
+                }, { passive: false });
+
+                window.addEventListener('resize', function() {
+                    resetNoButton();
+                });
+
+                if (window.matchMedia("(hover: hover)").matches) {
+                    noBtn.addEventListener('mouseenter', function() {
+                        if (!isMoving) {
+                            createAngryEmojis(3);
+                        }
+                    });
+                }
+
+                console.log('Валентинка для Арианы готова! 💝');
+            });
+        })();
+    </script>
+</body>
+</html>
